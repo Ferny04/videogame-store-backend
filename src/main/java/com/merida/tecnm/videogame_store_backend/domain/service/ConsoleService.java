@@ -20,6 +20,7 @@ public class ConsoleService {
     }
 
     public Optional<Console> getConsole(int consoleId) {
+        CatalogValidation.positiveId(consoleId, "consoleId");
         return consoleRepository.getConsole(consoleId);
     }
 
@@ -32,12 +33,14 @@ public class ConsoleService {
 
     @Transactional
     public Optional<Console> update(int consoleId, Console console) {
+        CatalogValidation.positiveId(consoleId, "consoleId");
         validate(console);
         return consoleRepository.update(consoleId, console);
     }
 
     @Transactional
     public boolean delete(int consoleId) {
+        CatalogValidation.positiveId(consoleId, "consoleId");
         return consoleRepository.delete(consoleId);
     }
 

@@ -25,6 +25,7 @@ public class VideogameService {
     }
 
     public Optional<Videogame> getVideogame(int videogameId) {
+        CatalogValidation.positiveId(videogameId, "videogameId");
         return videogameRepository.getVideogame(videogameId);
     }
 
@@ -37,12 +38,14 @@ public class VideogameService {
 
     @Transactional
     public Optional<Videogame> update(int videogameId, Videogame videogame) {
+        CatalogValidation.positiveId(videogameId, "videogameId");
         validate(videogame);
         return videogameRepository.update(videogameId, videogame);
     }
 
     @Transactional
     public boolean delete(int videogameId) {
+        CatalogValidation.positiveId(videogameId, "videogameId");
         return videogameRepository.delete(videogameId);
     }
 

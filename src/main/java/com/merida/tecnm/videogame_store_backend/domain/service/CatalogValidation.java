@@ -28,6 +28,12 @@ final class CatalogValidation {
         }
     }
 
+    static void positiveId(int value, String field) {
+        if (value <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, field + " must be positive");
+        }
+    }
+
     static void clientId(String value) {
         requiredText(value, 20, "clientId");
         if (value.equals(".") || value.equals("..")
