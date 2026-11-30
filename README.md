@@ -21,9 +21,9 @@ PostgreSQL usa seis tablas. Una consola tiene videojuegos. Un cliente tiene vent
 ## Configuración local
 
 1. Selecciona JDK 25 para el proyecto y para Gradle en IntelliJ. Desde PowerShell, comprueba con `java -version` y `.\gradlew.bat --version`.
-2. Usa PostgreSQL en el puerto 5432 y la base `videogame_store`. Para una instalación nueva, crea la base y ejecuta `docs/videogame-store.sql` dentro de ella una vez. Si ya tienes el esquema de la Fase 3, usa la base existente. La aplicación utiliza `ddl-auto=validate`.
+2. Usa PostgreSQL en el puerto 5432 y la base `videogame_store`. Para una instalación nueva, crea la base y ejecuta `docs/videogame-store.sql` dentro de ella una vez. Si ya tienes el esquema creado, usa la base existente. La aplicación utiliza `ddl-auto=validate`.
 3. Conserva tus perfiles locales `src/main/resources/application-dev.properties` y `application-pdn.properties`. Para una instalación nueva, toma los ejemplos de `docs`. El ejemplo `dev` usa `DB_USER`, `DB_PASSWORD` y opcionalmente `DB_PORT`. El ejemplo `pdn` usa además `DB_HOST` y `DB_NAME`. Si tu perfil privado configura los valores directamente, la aplicación lee ese perfil.
-4. Genera `JWT_SECRET` con un generador criptográfico y codifica al menos 32 bytes aleatorios en Base64. [La guía de Fase 4](docs/FASE-4.md) contiene el bloque para conservarla cifrada con DPAPI en tu cuenta de Windows, cargarla al reiniciar y configurar el botón Run de IntelliJ.
+4. Genera `JWT_SECRET` con un generador criptográfico y codifica al menos 32 bytes aleatorios en Base64. Configura esta clave como variable de entorno JWT_SECRET en PowerShell o en la configuración local de ejecución de IntelliJ IDEA. No publiques su valor en el repositorio.
 
 ### Compilar, crear el primer usuario y arrancar
 
@@ -70,6 +70,6 @@ Ejemplo para `POST /sales`. Sustituye los IDs por los que devuelva tu catálogo.
 }
 ```
 
-El servidor calcula los importes con `BigDecimal`. Usa el ID de la respuesta para GET, PUT y DELETE. PUT recibe la lista completa de detalles, conserva la fecha original y recalcula los importes. La guía de Fase 4 incluye las consultas para verificar los cambios y el borrado en pgAdmin.
+El servidor calcula los importes con `BigDecimal`. Usa el ID de la respuesta para GET, PUT y DELETE. PUT recibe la lista completa de detalles, conserva la fecha original y recalcula los importes. Verifica la persistencia y eliminación de los registros en las tablas ventas y ventas_videojuegos mediante pgAdmin.
 
 Mantén fuera del repositorio los archivos de perfiles privados, los tokens y los secretos. Usa el backend local en loopback para la evaluación. Para un despliegue real, protege el transporte con HTTPS y conserva la clave fuera del código fuente.
